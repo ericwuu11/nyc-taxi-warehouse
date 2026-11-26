@@ -80,4 +80,4 @@ Streamlit rendered all four charts, matched the Snowflake KPIs and updated the r
 
 ## Submission
 
-After a successful warehouse run, use [DEMO.md](DEMO.md) to record a 2–3 minute walkthrough. Push the project files to GitHub, grant reviewer access to `adashofdata` and `Hibb-bb`, and submit the repository link and recording on Canvas. The project brief lists Monday, December 7, 2026 at 11:59 p.m. as the deadline.
+After a successful warehouse run, record a 2–3 minute walkthrough. Push the project files to GitHub, grant reviewer access to `adashofdata` and `Hibb-bb`, and submit the repository link and recording on Canvas. The project brief lists Monday, December 7, 2026 at 11:59 p.m. as the deadline.

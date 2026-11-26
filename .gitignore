@@ -1,0 +1,10 @@
+.env
+*.pem
+*.p8
+.venv/
+__pycache__/
+.streamlit/secrets.toml
+taxi_dbt/target/
+taxi_dbt/logs/
+logs/
+taxi_dbt/.user.yml
