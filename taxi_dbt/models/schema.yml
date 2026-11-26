@@ -1,0 +1,46 @@
+version: 2
+
+sources:
+  - name: taxi_raw
+    database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+    schema: TAXI_RAW
+    tables:
+      - name: trips
+      - name: zones
+      - name: api_pickups
+      - name: file_log
+
+models:
+  - name: stg_taxi_trips
+    description: Typed trip records, source lineage and eligibility flag.
+    columns:
+      - name: trip_key
+        tests: [unique, not_null]
+      - name: source_month
+        tests: [not_null]
+      - name: is_eligible
+        tests: [not_null]
+  - name: dim_zones
+    description: TLC location IDs with borough and zone labels.
+    columns:
+      - name: zone_id
+        tests: [unique, not_null]
+  - name: fct_trips
+    description: All source trips with pickup and drop-off geography.
+    columns:
+      - name: trip_key
+        tests: [unique, not_null]
+  - name: mart_zone_hourly
+    description: Eligible trips and additive measures by date, hour, zone and payment.
+  - name: mart_trips_daily
+    description: Eligible trip and fare totals by date, borough and payment.
+  - name: mart_fare_sample
+    description: Deterministic quota sample for exploring fare and distance.
+    columns:
+      - name: trip_key
+        tests: [unique, not_null]
+  - name: mart_source_audit
+    description: Monthly pickup count comparison for the TLC Parquet and NYC Open Data API sources.
+    columns:
+      - name: pickup_month
+        tests: [unique, not_null]
