@@ -77,7 +77,3 @@ Streamlit rendered all four charts, matched the Snowflake KPIs and updated the r
 ## Optional Airflow
 
 [dags/taxi_pipeline.py](dags/taxi_pipeline.py) provides an on-demand DAG for the fixed historical snapshot. With an existing Airflow installation, install the requirements in the worker environment, make this project and the key accessible to the worker, set `TAXI_PROJECT_DIR` to the worker-visible project path, and pass in the Snowflake environment variables. Put the DAG in Airflow's DAGs folder and trigger `nyc_yellow_taxi_q1_2025`. This DAG has no automatic schedule and does not ingest future months.
-
-## Submission
-
-After a successful warehouse run, record a 2–3 minute walkthrough. Push the project files to GitHub, grant reviewer access to `adashofdata` and `Hibb-bb`, and submit the repository link and recording on Canvas. The project brief lists Monday, December 7, 2026 at 11:59 p.m. as the deadline.
